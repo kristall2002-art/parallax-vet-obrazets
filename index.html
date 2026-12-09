@@ -103,7 +103,8 @@ h1,h2,h3{font-family:var(--fh);line-height:1.12}
 @keyframes inUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 
 /* ---------- ниже первого экрана ---------- */
-.after{position:relative;z-index:1;background:var(--alt);padding:clamp(24px,5vw,64px) 0 48px}
+.after{position:relative;z-index:1;margin-top:-48vh;margin-top:-48svh;background:linear-gradient(transparent 48vh,var(--alt) 48vh);background:linear-gradient(transparent 48svh,var(--alt) 48svh);padding:clamp(24px,4vw,48px) 0 48px;pointer-events:none}
+.after .in{pointer-events:auto;opacity:0}
 .after .in{max-width:1200px;margin:0 auto;padding:0 24px}
 .after h2{font-weight:700;font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:28px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -169,7 +170,7 @@ h1,h2,h3{font-family:var(--fh);line-height:1.12}
 <script>
 (()=>{
   const $=s=>document.querySelector(s);
-  const stage=$('#stage'),scroller=$('#scroller'),back=$('#lBack'),paws=$('#lPaws'),mid=$('#lMid'),near=$('#lNear'),ground=$('#lGround'),txt=$('#txt');
+  const stage=$('#stage'),scroller=$('#scroller'),back=$('#lBack'),paws=$('#lPaws'),mid=$('#lMid'),near=$('#lNear'),ground=$('#lGround'),txt=$('#txt'),inn=$('.after .in');
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -196,9 +197,10 @@ h1,h2,h3{font-family:var(--fh);line-height:1.12}
     mid.style.transform=`translate3d(${mx*-36}px,${-e*vh*.30+my*-12}px,0) scale(${1+e*.22})`;
     near.style.transformOrigin='50% 100%';
     near.style.transform=`translate3d(${mx*-70+e*vw*.05}px,${-e*vh*.58+my*-22}px,0) scale(${1+e*.5})`;
-    ground.style.transform=`translate3d(${mx*-90}px,${-e*vh*.85+my*-28}px,0)`;
+    ground.style.transform=`translate3d(${mx*-90}px,${-e*vh*.92+my*-28}px,0)`;
     txt.style.transform=`translate3d(${mx*-10}px,calc(${innerWidth<900||innerWidth<innerHeight?'0px':'-50%'} + ${-e*vh*.40}px),0)`;
     txt.style.opacity=(1-clamp(p/.4,0,1)).toFixed(3);
+    const o=clamp((p-.5)/.4,0,1);inn.style.opacity=RM?1:o.toFixed(3);inn.style.transform=`translateY(${(1-o)*40}px)`;inn.style.pointerEvents=(RM||p>.6)?'auto':'none';
     requestAnimationFrame(frame);
   }
   let shown=false;
