@@ -38,7 +38,7 @@ h1,h2,h3{font-family:var(--fh);line-height:1.12}
 .hdr .btn{padding:11px 20px}
 
 /* ---------- сцена ---------- */
-.scroller{position:relative;height:230vh}
+.scroller{position:relative;height:calc(170vh - var(--hh));height:calc(170svh - var(--hh))}
 .stage{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));overflow:hidden;background:var(--bg);isolation:isolate}
 .ly{position:absolute;will-change:transform;pointer-events:none}
 .ly img{display:block;width:100%;height:auto}
@@ -59,7 +59,7 @@ h1,h2,h3{font-family:var(--fh);line-height:1.12}
 #lNear img{filter:drop-shadow(0 18px 22px rgba(74,66,32,.34))}
 
 /* ближний передний план: «холм» цвета следующего блока */
-#lGround{left:-3%;right:-3%;bottom:-45svh;height:calc(45svh + var(--gh));z-index:7}
+#lGround{left:-3%;right:-3%;bottom:-100svh;height:calc(100svh + var(--gh));z-index:7}
 #lGround svg{display:block;width:100%;height:var(--gh)}
 #lGround:after{content:"";position:absolute;left:0;right:0;top:calc(var(--gh) - 1px);bottom:0;background:var(--alt)}
 .stage{--gh:clamp(70px,11svh,120px)}
@@ -187,18 +187,18 @@ h1,h2,h3{font-family:var(--fh);line-height:1.12}
   }
   function frame(){
     const r=scroller.getBoundingClientRect(),vh=stage.clientHeight,vw=stage.clientWidth;
-    const p=RM?0:clamp(-r.top/Math.max(1,r.height-innerHeight),0,1);
-    mx+=(tx-mx)*.07;my+=(ty-my)*.07;
-    const e=ease(p);
-    back.style.transform=`translate3d(${mx*-8}px,${-e*vh*.04+my*-5}px,0) scale(${1+e*.05})`;
-    paws.style.transform=`translate3d(${mx*-16}px,${-e*vh*.10+my*-9}px,0) scale(${1+e*.10})`;
+    const p=RM?0:clamp(-r.top/Math.max(1,r.height-vh),0,1);
+    mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+    const e=p;
+    back.style.transform=`translate3d(${mx*-10}px,${-e*vh*.03+my*-6}px,0) scale(${1+e*.04})`;
+    paws.style.transform=`translate3d(${mx*-22}px,${-e*vh*.16+my*-12}px,0) scale(${1+e*.14})`;
     mid.style.transformOrigin='50% 100%';
-    mid.style.transform=`translate3d(${mx*-22}px,${-e*vh*.05+my*-7}px,0) scale(${1+e*.12})`;
+    mid.style.transform=`translate3d(${mx*-36}px,${-e*vh*.30+my*-12}px,0) scale(${1+e*.22})`;
     near.style.transformOrigin='50% 100%';
-    near.style.transform=`translate3d(${mx*-44+e*vw*.03}px,${e*vh*.04+my*-14}px,0) scale(${1+e*.26})`;
-    ground.style.transform=`translate3d(${mx*-60}px,${-e*vh*.14+my*-18}px,0)`;
-    txt.style.transform=`translate3d(${mx*-8}px,calc(${innerWidth<900||innerWidth<innerHeight?'0px':'-50%'} + ${-e*vh*.22}px),0)`;
-    txt.style.opacity=(1-clamp(p/.6,0,1)).toFixed(3);
+    near.style.transform=`translate3d(${mx*-70+e*vw*.05}px,${-e*vh*.58+my*-22}px,0) scale(${1+e*.5})`;
+    ground.style.transform=`translate3d(${mx*-90}px,${-e*vh*.85+my*-28}px,0)`;
+    txt.style.transform=`translate3d(${mx*-10}px,calc(${innerWidth<900||innerWidth<innerHeight?'0px':'-50%'} + ${-e*vh*.40}px),0)`;
+    txt.style.opacity=(1-clamp(p/.4,0,1)).toFixed(3);
     requestAnimationFrame(frame);
   }
   let shown=false;
