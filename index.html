@@ -103,7 +103,7 @@ h1,h2,h3{font-family:var(--fh);line-height:1.12}
 @keyframes inUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 
 /* ---------- ниже первого экрана ---------- */
-.after{position:relative;z-index:1;margin-top:-62vh;margin-top:-62svh;background:linear-gradient(transparent 62vh,var(--alt) 62vh);background:linear-gradient(transparent 62svh,var(--alt) 62svh);padding:clamp(24px,4vw,48px) 0 48px;pointer-events:none}
+.after{position:relative;z-index:1;margin-top:-62vh;margin-top:-62svh;background:linear-gradient(transparent 62vh,var(--alt) 62vh);background:linear-gradient(transparent 62svh,var(--alt) 62svh);padding:clamp(24px,4vw,48px) 0 48px;min-height:calc(62vh + 90px);min-height:calc(62svh + 90px);pointer-events:none}
 .after .in{pointer-events:auto;opacity:0}
 .after .in{max-width:1200px;margin:0 auto;padding:0 24px}
 .after h2{font-weight:700;font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:28px}
